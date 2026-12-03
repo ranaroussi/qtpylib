@@ -1,0 +1,1142 @@
+
+
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>qtpylib.algo &mdash; QTPyLib latest documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom.css?14.35" type="text/css" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+<script type="text/javascript" src="../../_static/custom.js?1.16"></script>
+
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> QTPyLib
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../structure.html">Library Structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../blotter.html">Getting Market Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algo.html">Writing Your Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reports.html">Reporting Web App / API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sms.html">SMS Notification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../indicators.html">Technical Indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../workflow.html">Data Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../futures.html">Futures Trading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../daemons.html">Run as a Linux Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">Legal Notice</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QTPyLib</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">Module code</a> &raquo;</li>
+        
+      <li>qtpylib.algo</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for qtpylib.algo</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="c1">#</span>
+<span class="c1"># QTPyLib: Quantitative Trading Python Library</span>
+<span class="c1"># https://github.com/ranaroussi/qtpylib</span>
+<span class="c1">#</span>
+<span class="c1"># Copyright 2016-2018 Ran Aroussi</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">#</span>
+
+<span class="kn">import</span> <span class="nn">argparse</span>
+<span class="kn">import</span> <span class="nn">inspect</span>
+<span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">import</span> <span class="nn">logging</span>
+<span class="kn">import</span> <span class="nn">os</span>
+
+<span class="kn">from</span> <span class="nn">datetime</span> <span class="k">import</span> <span class="n">datetime</span>
+<span class="kn">from</span> <span class="nn">abc</span> <span class="k">import</span> <span class="n">ABCMeta</span><span class="p">,</span> <span class="n">abstractmethod</span>
+
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="n">nan</span>
+
+<span class="kn">from</span> <span class="nn">qtpylib.broker</span> <span class="k">import</span> <span class="n">Broker</span>
+<span class="kn">from</span> <span class="nn">qtpylib.workflow</span> <span class="k">import</span> <span class="n">validate_columns</span> <span class="k">as</span> <span class="n">validate_csv_columns</span>
+<span class="kn">from</span> <span class="nn">qtpylib.blotter</span> <span class="k">import</span> <span class="n">prepare_history</span>
+<span class="kn">from</span> <span class="nn">qtpylib</span> <span class="k">import</span> <span class="p">(</span>
+    <span class="n">tools</span><span class="p">,</span> <span class="n">sms</span><span class="p">,</span> <span class="n">asynctools</span>
+<span class="p">)</span>
+
+<span class="c1"># =============================================</span>
+<span class="c1"># check min, python version</span>
+<span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&lt;</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="ne">SystemError</span><span class="p">(</span><span class="s2">&quot;QTPyLib requires Python version &gt;= 3.4&quot;</span><span class="p">)</span>
+
+<span class="c1"># =============================================</span>
+<span class="c1"># Configure logging</span>
+<span class="n">tools</span><span class="o">.</span><span class="n">createLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="c1"># =============================================</span>
+<span class="c1"># set up threading pool</span>
+<span class="n">__threads__</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">read_single_argv</span><span class="p">(</span><span class="s2">&quot;--threads&quot;</span><span class="p">)</span>
+<span class="n">__threads__</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">__threads__</span><span class="p">)</span> <span class="k">if</span> <span class="n">tools</span><span class="o">.</span><span class="n">is_number</span><span class="p">(</span><span class="n">__threads__</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+<span class="n">asynctools</span><span class="o">.</span><span class="n">multitasking</span><span class="o">.</span><span class="n">createPool</span><span class="p">(</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">__threads__</span><span class="p">)</span>
+
+<span class="c1"># =============================================</span>
+
+
+<div class="viewcode-block" id="Algo"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo">[docs]</a><span class="k">class</span> <span class="nc">Algo</span><span class="p">(</span><span class="n">Broker</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Algo class initilizer (sub-class of Broker)</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">        instruments : list</span>
+<span class="sd">            List of IB contract tuples. Default is empty list</span>
+<span class="sd">        resolution : str</span>
+<span class="sd">            Desired bar resolution (using pandas resolution: 1T, 1H, etc).</span>
+<span class="sd">            Use K for tick bars. Default is 1T (1min)</span>
+<span class="sd">        tick_window : int</span>
+<span class="sd">            Length of tick lookback window to keep. Defaults to 1</span>
+<span class="sd">        bar_window : int</span>
+<span class="sd">            Length of bar lookback window to keep. Defaults to 100</span>
+<span class="sd">        timezone : str</span>
+<span class="sd">            Convert IB timestamps to this timezone (eg. US/Central).</span>
+<span class="sd">            Defaults to UTC</span>
+<span class="sd">        preload : str</span>
+<span class="sd">            Preload history when starting algo (Pandas resolution: 1H, 1D, etc)</span>
+<span class="sd">            Use K for tick bars.</span>
+<span class="sd">        continuous : bool</span>
+<span class="sd">            Tells preloader to construct continuous Futures contracts</span>
+<span class="sd">            (default is True)</span>
+<span class="sd">        blotter : str</span>
+<span class="sd">            Log trades to this Blotter&#39;s MySQL (default is &quot;auto detect&quot;)</span>
+<span class="sd">        sms: set</span>
+<span class="sd">            List of numbers to text orders (default: None)</span>
+<span class="sd">        log: str</span>
+<span class="sd">            Path to store trade data (default: None)</span>
+<span class="sd">        backtest: bool</span>
+<span class="sd">            Whether to operate in Backtest mode (default: False)</span>
+<span class="sd">        start: str</span>
+<span class="sd">            Backtest start date (YYYY-MM-DD [HH:MM:SS[.MS]). Default is None</span>
+<span class="sd">        end: str</span>
+<span class="sd">            Backtest end date (YYYY-MM-DD [HH:MM:SS[.MS]). Default is None</span>
+<span class="sd">        data : str</span>
+<span class="sd">            Path to the directory with QTPyLib-compatible CSV files (Backtest)</span>
+<span class="sd">        output: str</span>
+<span class="sd">            Path to save the recorded data (default: None)</span>
+<span class="sd">        ibport: int</span>
+<span class="sd">            IB TWS/GW Port to use (default: 4001)</span>
+<span class="sd">        ibclient: int</span>
+<span class="sd">            IB TWS/GW Client ID (default: 998)</span>
+<span class="sd">        ibserver: str</span>
+<span class="sd">            IB TWS/GW Server hostname (default: localhost)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">__metaclass__</span> <span class="o">=</span> <span class="n">ABCMeta</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instruments</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="s2">&quot;1T&quot;</span><span class="p">,</span>
+                 <span class="n">tick_window</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">bar_window</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">timezone</span><span class="o">=</span><span class="s2">&quot;UTC&quot;</span><span class="p">,</span> <span class="n">preload</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">continuous</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blotter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sms</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">backtest</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">ibclient</span><span class="o">=</span><span class="mi">998</span><span class="p">,</span> <span class="n">ibport</span><span class="o">=</span><span class="mi">4001</span><span class="p">,</span> <span class="n">ibserver</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+        <span class="c1"># detect algo name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="c1"># initilize algo logger</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_algo</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+        <span class="c1"># initilize strategy logger</span>
+        <span class="n">tools</span><span class="o">.</span><span class="n">createLogger</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+
+        <span class="c1"># override args with any (non-default) command-line args</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">args</span> <span class="o">=</span> <span class="p">{</span><span class="n">arg</span><span class="p">:</span> <span class="n">val</span> <span class="k">for</span> <span class="n">arg</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">(</span>
+        <span class="p">)</span> <span class="k">if</span> <span class="n">arg</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;__class__&#39;</span><span class="p">,</span> <span class="s1">&#39;self&#39;</span><span class="p">,</span> <span class="s1">&#39;kwargs&#39;</span><span class="p">)}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">load_cli_args</span><span class="p">())</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># assign algo params</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bars</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">quotes</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">books</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tick_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tick_bar_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bar_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bar_hashes</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">tick_window</span> <span class="o">=</span> <span class="n">tick_window</span> <span class="k">if</span> <span class="n">tick_window</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="s2">&quot;V&quot;</span> <span class="ow">in</span> <span class="n">resolution</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tick_window</span> <span class="o">=</span> <span class="mi">1000</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bar_window</span> <span class="o">=</span> <span class="n">bar_window</span> <span class="k">if</span> <span class="n">bar_window</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">100</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resolution</span> <span class="o">=</span> <span class="n">resolution</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;MIN&quot;</span><span class="p">,</span> <span class="s2">&quot;T&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">timezone</span> <span class="o">=</span> <span class="n">timezone</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">preload</span> <span class="o">=</span> <span class="n">preload</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">continuous</span> <span class="o">=</span> <span class="n">continuous</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># backtest info</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;backtest&quot;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backtest_start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;start&quot;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backtest_end</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;end&quot;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">]</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sms_numbers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;sms&quot;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trade_log_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;log&quot;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">blotter_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;blotter&quot;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">record_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;output&quot;</span><span class="p">]</span>
+
+        <span class="c1"># ---------------------------------------</span>
+        <span class="c1"># sanity checks for backtesting mode</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">record_output</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">log_algo</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                    <span class="s2">&quot;Must provide an output file for Backtest mode&quot;</span><span class="p">)</span>
+                <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest_start</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">log_algo</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                    <span class="s2">&quot;Must provide start date for Backtest mode&quot;</span><span class="p">)</span>
+                <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest_end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">backtest_end</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span>
+                    <span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1"> %H:%M:%S.</span><span class="si">%f</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">log_algo</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                        <span class="s2">&quot;CSV directory cannot be found (</span><span class="si">%s</span><span class="s2">)&quot;</span><span class="p">,</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span><span class="p">)</span>
+                    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">backtest_start</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">backtest_end</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># initiate broker/order manager</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">instruments</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span>
+            <span class="n">arg</span><span class="p">:</span> <span class="n">val</span> <span class="k">for</span> <span class="n">arg</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">arg</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="s1">&#39;ibport&#39;</span><span class="p">,</span> <span class="s1">&#39;ibclient&#39;</span><span class="p">,</span> <span class="s1">&#39;ibhost&#39;</span><span class="p">)})</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># signal collector</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">sym</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="n">sym</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># initilize output file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">record_ts</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">record_output</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">datastore</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">DataStore</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;output&quot;</span><span class="p">])</span>
+
+        <span class="c1"># ---------------------------------------</span>
+        <span class="c1"># add stale ticks for more accurate time--based bars</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;S&quot;</span><span class="p">,</span> <span class="s2">&quot;K&quot;</span><span class="p">,</span> <span class="s2">&quot;V&quot;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bar_timer</span> <span class="o">=</span> <span class="n">asynctools</span><span class="o">.</span><span class="n">RecurringTask</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add_stale_tick</span><span class="p">,</span> <span class="n">interval_sec</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">init_sec</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="c1"># ---------------------------------------</span>
+        <span class="c1"># be aware of thread count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="o">=</span> <span class="n">asynctools</span><span class="o">.</span><span class="n">multitasking</span><span class="o">.</span><span class="n">getPool</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)[</span><span class="s1">&#39;threads&#39;</span><span class="p">]</span>
+
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">add_stale_tick</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">ticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="n">last_tick_sec</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tools</span><span class="o">.</span><span class="n">datetime64_to_datetime</span><span class="p">(</span>
+            <span class="n">ticks</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%M.%S&#39;</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">sym</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">[</span><span class="s2">&quot;symbol&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()):</span>
+            <span class="n">tick</span> <span class="o">=</span> <span class="n">ticks</span><span class="p">[</span><span class="n">ticks</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">==</span>
+                         <span class="n">sym</span><span class="p">][</span><span class="o">-</span><span class="mi">5</span><span class="p">:]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="n">orient</span><span class="o">=</span><span class="s1">&#39;records&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">tick</span><span class="p">[</span><span class="s1">&#39;timestamp&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">utcnow</span><span class="p">()</span>
+
+            <span class="k">if</span> <span class="n">last_tick_sec</span> <span class="o">!=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tick</span><span class="p">[</span><span class="s1">&#39;timestamp&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%M.%S&quot;</span><span class="p">)):</span>
+                <span class="n">tick</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">tick</span><span class="p">)</span>
+                <span class="n">tick</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;timestamp&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">tick</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">set_timezone</span><span class="p">(</span><span class="n">tick</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timezone</span><span class="p">)</span>
+                <span class="n">tick</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;lastsize&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># no real size</span>
+
+                <span class="bp">self</span><span class="o">.</span><span class="n">_tick_handler</span><span class="p">(</span><span class="n">tick</span><span class="p">,</span> <span class="n">stale_tick</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">load_cli_args</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Parse command line arguments and return only the non-default ones</span>
+
+<span class="sd">        :Retruns: dict</span>
+<span class="sd">            a dict of any non-default args passed on the command-line.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+            <span class="n">description</span><span class="o">=</span><span class="s1">&#39;QTPyLib Algo&#39;</span><span class="p">,</span>
+            <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentDefaultsHelpFormatter</span><span class="p">)</span>
+
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--ibport&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;ibport&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;IB TWS/GW Port&#39;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--ibclient&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;ibclient&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;IB TWS/GW Client ID&#39;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--ibserver&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;ibserver&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;IB TWS/GW Server hostname&#39;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--sms&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;sms&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Numbers to text orders&#39;</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s1">&#39;+&#39;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--log&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;log&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Path to store trade data&#39;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--backtest&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;backtest&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Work in Backtest mode (flag)&#39;</span><span class="p">,</span>
+                            <span class="n">action</span><span class="o">=</span><span class="s1">&#39;store_true&#39;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--start&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;start&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Backtest start date&#39;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--end&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;end&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Backtest end date&#39;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--data&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Path to backtester CSV files&#39;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--output&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;output&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Path to save the recorded data&#39;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--blotter&#39;</span><span class="p">,</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Log trades to this Blotter</span><span class="se">\&#39;</span><span class="s1">s MySQL&#39;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--continuous&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;continuous&quot;</span><span class="p">],</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Use continuous Futures contracts (flag)&#39;</span><span class="p">,</span>
+                            <span class="n">action</span><span class="o">=</span><span class="s1">&#39;store_true&#39;</span><span class="p">)</span>
+
+        <span class="c1"># only return non-default cmd line args</span>
+        <span class="c1"># (meaning only those actually given)</span>
+        <span class="n">cmd_args</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_known_args</span><span class="p">()</span>
+        <span class="n">args</span> <span class="o">=</span> <span class="p">{</span><span class="n">arg</span><span class="p">:</span> <span class="n">val</span> <span class="k">for</span> <span class="n">arg</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span>
+            <span class="n">cmd_args</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">val</span> <span class="o">!=</span> <span class="n">parser</span><span class="o">.</span><span class="n">get_default</span><span class="p">(</span><span class="n">arg</span><span class="p">)}</span>
+        <span class="k">return</span> <span class="n">args</span>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.run"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.run">[docs]</a>    <span class="k">def</span> <span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Starts the algo</span>
+
+<span class="sd">        Connects to the Blotter, processes market data and passes</span>
+<span class="sd">        tick data to the ``on_tick`` function and bar data to the</span>
+<span class="sd">        ``on_bar`` methods.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">history</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+
+        <span class="c1"># get history from csv dir</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span><span class="p">:</span>
+            <span class="n">kind</span> <span class="o">=</span> <span class="s2">&quot;TICK&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;S&quot;</span><span class="p">,</span> <span class="s2">&quot;K&quot;</span><span class="p">,</span> <span class="s2">&quot;V&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;BAR&quot;</span>
+            <span class="n">dfs</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols</span><span class="p">:</span>
+                <span class="n">file</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">/</span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2">.csv&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">backtest_csv</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">file</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">log_algo</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                        <span class="s2">&quot;Can&#39;t load data for </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2"> doesn&#39;t exist)&quot;</span><span class="p">,</span>
+                        <span class="n">symbol</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
+                    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="s2">&quot;expiry&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                        <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">&quot;expiry&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">nan</span>
+
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">validate_csv_columns</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">raise_errors</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">log_algo</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                            <span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> isn&#39;t a QTPyLib-compatible format&quot;</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
+                        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+                    <span class="k">if</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">symbol</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">log_algo</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                            <span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> Doesn&#39;t content data for </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">symbol</span><span class="p">)</span>
+                        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+                    <span class="n">dfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">log_algo</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                        <span class="s2">&quot;Error reading data for </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">)&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
+                    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+            <span class="n">history</span> <span class="o">=</span> <span class="n">prepare_history</span><span class="p">(</span>
+                <span class="n">data</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">dfs</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+                <span class="n">resolution</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">,</span>
+                <span class="n">tz</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timezone</span><span class="p">,</span>
+                <span class="n">continuous</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">continuous</span>
+            <span class="p">)</span>
+            <span class="n">history</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="n">history</span><span class="o">.</span><span class="n">index</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest_start</span><span class="p">]</span>
+
+        <span class="k">elif</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">blotter_args</span><span class="p">[</span><span class="s2">&quot;dbskip&quot;</span><span class="p">]</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">preload</span><span class="p">):</span>
+
+            <span class="n">start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest_start</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span> <span class="k">else</span> <span class="n">tools</span><span class="o">.</span><span class="n">backdate</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">preload</span><span class="p">)</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest_end</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span> <span class="k">else</span> <span class="kc">None</span>
+
+            <span class="n">history</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">history</span><span class="p">(</span>
+                <span class="n">symbols</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">symbols</span><span class="p">,</span>
+                <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
+                <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">,</span>
+                <span class="n">resolution</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">,</span>
+                <span class="n">tz</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timezone</span><span class="p">,</span>
+                <span class="n">continuous</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">continuous</span>
+            <span class="p">)</span>
+
+            <span class="c1"># history needs backfilling?</span>
+            <span class="c1"># self.blotter.backfilled = True</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">backfilled</span><span class="p">:</span>
+                <span class="c1"># &quot;loan&quot; Blotter our ibConn</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">ibConn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span>
+
+                <span class="c1"># call the back fill</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">backfill</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">history</span><span class="p">,</span>
+                                      <span class="n">resolution</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">,</span>
+                                      <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">)</span>
+
+                <span class="c1"># re-get history from db</span>
+                <span class="n">history</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">history</span><span class="p">(</span>
+                    <span class="n">symbols</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">symbols</span><span class="p">,</span>
+                    <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
+                    <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">,</span>
+                    <span class="n">resolution</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">,</span>
+                    <span class="n">tz</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timezone</span><span class="p">,</span>
+                    <span class="n">continuous</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">continuous</span>
+                <span class="p">)</span>
+
+                <span class="c1"># take our ibConn back :)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">ibConn</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># optimize pandas</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">history</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="n">history</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">)</span>
+            <span class="n">history</span><span class="p">[</span><span class="s1">&#39;symbol_group&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="s1">&#39;symbol_group&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">)</span>
+            <span class="n">history</span><span class="p">[</span><span class="s1">&#39;asset_class&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="s1">&#39;asset_class&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span><span class="p">:</span>
+            <span class="c1"># initiate strategy</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">on_start</span><span class="p">()</span>
+
+            <span class="c1"># drip history</span>
+            <span class="n">drip_handler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tick_handler</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="s2">&quot;S&quot;</span><span class="p">,</span> <span class="s2">&quot;K&quot;</span><span class="p">,</span> <span class="s2">&quot;V&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bar_handler</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">drip</span><span class="p">(</span><span class="n">history</span><span class="p">,</span> <span class="n">drip_handler</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># place history self.bars</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bars</span> <span class="o">=</span> <span class="n">history</span>
+
+            <span class="c1"># add instruments to blotter in case they do not exist</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">instruments</span><span class="p">)</span>
+
+            <span class="c1"># initiate strategy</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">on_start</span><span class="p">()</span>
+
+            <span class="c1"># listen for RT data</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+                <span class="n">symbols</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">symbols</span><span class="p">,</span>
+                <span class="n">tz</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timezone</span><span class="p">,</span>
+                <span class="n">quote_handler</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_quote_handler</span><span class="p">,</span>
+                <span class="n">tick_handler</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_tick_handler</span><span class="p">,</span>
+                <span class="n">bar_handler</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_bar_handler</span><span class="p">,</span>
+                <span class="n">book_handler</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_book_handler</span>
+            <span class="p">)</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.on_start"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.on_start">[docs]</a>    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">on_start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Invoked once when algo starts. Used for when the strategy</span>
+<span class="sd">        needs to initialize parameters upon starting.</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># raise NotImplementedError(&quot;Should implement on_start()&quot;)</span>
+        <span class="k">pass</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.on_quote"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.on_quote">[docs]</a>    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">on_quote</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Invoked on every quote captured for the selected instrument.</span>
+<span class="sd">        This is where you&#39;ll write your strategy logic for quote events.</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">            symbol : string</span>
+<span class="sd">                `Instruments Object &lt;#instrument-api&gt;`_</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># raise NotImplementedError(&quot;Should implement on_quote()&quot;)</span>
+        <span class="k">pass</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.on_tick"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.on_tick">[docs]</a>    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">on_tick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Invoked on every tick captured for the selected instrument.</span>
+<span class="sd">        This is where you&#39;ll write your strategy logic for tick events.</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">            symbol : string</span>
+<span class="sd">                `Instruments Object &lt;#instrument-api&gt;`_</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># raise NotImplementedError(&quot;Should implement on_tick()&quot;)</span>
+        <span class="k">pass</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.on_bar"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.on_bar">[docs]</a>    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">on_bar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Invoked on every tick captured for the selected instrument.</span>
+<span class="sd">        This is where you&#39;ll write your strategy logic for tick events.</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">            instrument : object</span>
+<span class="sd">                `Instruments Object &lt;#instrument-api&gt;`_</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># raise NotImplementedError(&quot;Should implement on_bar()&quot;)</span>
+        <span class="k">pass</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">on_orderbook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Invoked on every change to the orderbook for the selected instrument.</span>
+<span class="sd">        This is where you&#39;ll write your strategy logic for orderbook events.</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">            symbol : string</span>
+<span class="sd">                `Instruments Object &lt;#instrument-api&gt;`_</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># raise NotImplementedError(&quot;Should implement on_orderbook()&quot;)</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.on_fill"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.on_fill">[docs]</a>    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">on_fill</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Invoked on every order fill for the selected instrument.</span>
+<span class="sd">        This is where you&#39;ll write your strategy logic for fill events.</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">            instrument : object</span>
+<span class="sd">                `Instruments Object &lt;#instrument-api&gt;`_</span>
+<span class="sd">            order : object</span>
+<span class="sd">                Filled order data</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># raise NotImplementedError(&quot;Should implement on_fill()&quot;)</span>
+        <span class="k">pass</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.get_history"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.get_history">[docs]</a>    <span class="k">def</span> <span class="nf">get_history</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="s2">&quot;1T&quot;</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">&quot;UTC&quot;</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get historical market data.</span>
+<span class="sd">        Connects to Blotter and gets historical data from storage</span>
+
+<span class="sd">        :Parameters:</span>
+<span class="sd">            symbols : list</span>
+<span class="sd">                List of symbols to fetch history for</span>
+<span class="sd">            start : datetime / string</span>
+<span class="sd">                History time period start date</span>
+<span class="sd">                datetime or YYYY-MM-DD[ HH:MM[:SS]] string)</span>
+
+<span class="sd">        :Optional:</span>
+<span class="sd">            end : datetime / string</span>
+<span class="sd">                History time period end date</span>
+<span class="sd">                (datetime or YYYY-MM-DD[ HH:MM[:SS]] string)</span>
+<span class="sd">            resolution : string</span>
+<span class="sd">                History resoluton (Pandas resample, defaults to 1T/1min)</span>
+<span class="sd">            tz : string</span>
+<span class="sd">                History timezone (defaults to UTC)</span>
+
+<span class="sd">        :Returns:</span>
+<span class="sd">            history : pd.DataFrame</span>
+<span class="sd">                Pandas DataFrame object with historical data for all symbols</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">symbols</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">resolution</span><span class="p">,</span> <span class="n">tz</span><span class="p">)</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="c1"># shortcuts to broker._create_order</span>
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.order"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.order">[docs]</a>    <span class="k">def</span> <span class="nf">order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">signal</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; Send an order for the selected instrument</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">            direction : string</span>
+<span class="sd">                Order Type (BUY/SELL, EXIT/FLATTEN)</span>
+<span class="sd">            symbol : string</span>
+<span class="sd">                instrument symbol</span>
+<span class="sd">            quantity : int</span>
+<span class="sd">                Order quantiry</span>
+
+<span class="sd">        :Optional:</span>
+
+<span class="sd">            limit_price : float</span>
+<span class="sd">                In case of a LIMIT order, this is the LIMIT PRICE</span>
+<span class="sd">            expiry : int</span>
+<span class="sd">                Cancel this order if not filled after *n* seconds</span>
+<span class="sd">                (default 60 seconds)</span>
+<span class="sd">            order_type : string</span>
+<span class="sd">                Type of order: Market (default),</span>
+<span class="sd">                LIMIT (default when limit_price is passed),</span>
+<span class="sd">                MODIFY (required passing or orderId)</span>
+<span class="sd">            orderId : int</span>
+<span class="sd">                If modifying an order, the order id of the modified order</span>
+<span class="sd">            target : float</span>
+<span class="sd">                Target (exit) price</span>
+<span class="sd">            initial_stop : float</span>
+<span class="sd">                Price to set hard stop</span>
+<span class="sd">            stop_limit: bool</span>
+<span class="sd">                Flag to indicate if the stop should be STOP or STOP LIMIT.</span>
+<span class="sd">                Default is ``False`` (STOP)</span>
+<span class="sd">            trail_stop_at : float</span>
+<span class="sd">                Price at which to start trailing the stop</span>
+<span class="sd">            trail_stop_type : string</span>
+<span class="sd">                Type of traiing stop offset (amount, percent).</span>
+<span class="sd">                Default is ``percent``</span>
+<span class="sd">            trail_stop_by : float</span>
+<span class="sd">                Offset of trailing stop distance from current price</span>
+<span class="sd">            fillorkill: bool</span>
+<span class="sd">                Fill entire quantiry or none at all</span>
+<span class="sd">            iceberg: bool</span>
+<span class="sd">                Is this an iceberg (hidden) order</span>
+<span class="sd">            tif: str</span>
+<span class="sd">                Time in force (DAY, GTC, IOC, GTD). default is ``DAY``</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_algo</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;ORDER: </span><span class="si">%s</span><span class="s1"> </span><span class="si">%4d</span><span class="s1"> </span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">signal</span><span class="p">,</span>
+                            <span class="n">quantity</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">signal</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;EXIT&quot;</span> <span class="ow">or</span> <span class="n">signal</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;FLATTEN&quot;</span><span class="p">:</span>
+            <span class="n">position</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_positions</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">position</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span>
+
+            <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">symbol</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;quantity&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">position</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">])</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;BUY&quot;</span> <span class="k">if</span> <span class="n">position</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;SELL&quot;</span>
+
+            <span class="c1"># print(&quot;EXIT&quot;, kwargs)</span>
+
+            <span class="k">try</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="p">({</span><span class="n">symbol</span><span class="o">+</span><span class="s1">&#39;_POSITION&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_create_order</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">quantity</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span>
+
+            <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">symbol</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;quantity&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">quantity</span><span class="p">)</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+            <span class="c1"># print(signal.upper(), kwargs)</span>
+
+            <span class="c1"># record</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">quantity</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">quantity</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;BUY&quot;</span><span class="p">:</span>
+                    <span class="n">quantity</span> <span class="o">=</span> <span class="o">-</span><span class="n">quantity</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="p">({</span><span class="n">symbol</span><span class="o">+</span><span class="s1">&#39;_POSITION&#39;</span><span class="p">:</span> <span class="n">quantity</span><span class="p">})</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_create_order</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.cancel_order"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.cancel_order">[docs]</a>    <span class="k">def</span> <span class="nf">cancel_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">orderId</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; Cancels a un-filled order</span>
+
+<span class="sd">        Parameters:</span>
+<span class="sd">            orderId : int</span>
+<span class="sd">                Order ID</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cancel_order</span><span class="p">(</span><span class="n">orderId</span><span class="p">)</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.record"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.record">[docs]</a>    <span class="k">def</span> <span class="nf">record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Records data for later analysis.</span>
+<span class="sd">        Values will be logged to the file specified via</span>
+<span class="sd">        ``--output [file]`` (along with bar data) as</span>
+<span class="sd">        csv/pickle/h5 file.</span>
+
+<span class="sd">        Call from within your strategy:</span>
+<span class="sd">        ``self.record(key=value)``</span>
+
+<span class="sd">        :Parameters:</span>
+<span class="sd">            ** kwargs : mixed</span>
+<span class="sd">                The names and values to record</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">record_output</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">datastore</span><span class="o">.</span><span class="n">record</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">record_ts</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Algo.sms"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Algo.sms">[docs]</a>    <span class="k">def</span> <span class="nf">sms</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Sends an SMS message.</span>
+<span class="sd">        Relies on properly setting up an SMS provider (refer to the</span>
+<span class="sd">        SMS section of the documentation for more information about this)</span>
+
+<span class="sd">        Call from within your strategy:</span>
+<span class="sd">        ``self.sms(&quot;message text&quot;)``</span>
+
+<span class="sd">        :Parameters:</span>
+<span class="sd">            text : string</span>
+<span class="sd">                The body of the SMS message to send</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;SMS: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+        <span class="n">sms</span><span class="o">.</span><span class="n">send_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">sms_numbers</span><span class="p">)</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">_caller</span><span class="p">(</span><span class="n">caller</span><span class="p">):</span>
+        <span class="n">stack</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">inspect</span><span class="o">.</span><span class="n">stack</span><span class="p">()][</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">caller</span> <span class="ow">in</span> <span class="n">stack</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@asynctools</span><span class="o">.</span><span class="n">multitasking</span><span class="o">.</span><span class="n">task</span>
+    <span class="k">def</span> <span class="nf">_book_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">book</span><span class="p">):</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="n">book</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span>
+        <span class="k">del</span> <span class="n">book</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span>
+        <span class="k">del</span> <span class="n">book</span><span class="p">[</span><span class="s1">&#39;kind&#39;</span><span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">books</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="n">book</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_orderbook</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_instrument</span><span class="p">(</span><span class="n">symbol</span><span class="p">))</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@asynctools</span><span class="o">.</span><span class="n">multitasking</span><span class="o">.</span><span class="n">task</span>
+    <span class="k">def</span> <span class="nf">_quote_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quote</span><span class="p">):</span>
+        <span class="k">del</span> <span class="n">quote</span><span class="p">[</span><span class="s1">&#39;kind&#39;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">quotes</span><span class="p">[</span><span class="n">quote</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]]</span> <span class="o">=</span> <span class="n">quote</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_quote</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_instrument</span><span class="p">(</span><span class="n">quote</span><span class="p">))</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">_get_window_per_symbol</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">window</span><span class="p">):</span>
+        <span class="c1"># truncate tick window per symbol</span>
+        <span class="n">dfs</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">sym</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;symbol&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()):</span>
+            <span class="n">dfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">sym</span><span class="p">][</span><span class="o">-</span><span class="n">window</span><span class="p">:])</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">dfs</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">_thread_safe_merge</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">basedata</span><span class="p">,</span> <span class="n">newdata</span><span class="p">):</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">newdata</span>
+        <span class="k">if</span> <span class="s2">&quot;symbol&quot;</span> <span class="ow">in</span> <span class="n">basedata</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">basedata</span><span class="p">[</span><span class="n">basedata</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">symbol</span><span class="p">],</span> <span class="n">data</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;_idx_&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">index</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span>
+            <span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;_idx_&#39;</span><span class="p">,</span> <span class="s1">&#39;symbol&#39;</span><span class="p">,</span> <span class="s1">&#39;symbol_group&#39;</span><span class="p">,</span> <span class="s1">&#39;asset_class&#39;</span><span class="p">],</span>
+            <span class="n">keep</span><span class="o">=</span><span class="s1">&#39;last&#39;</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s1">&#39;_idx_&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span>
+                <span class="s1">&#39;open&#39;</span><span class="p">,</span> <span class="s1">&#39;high&#39;</span><span class="p">,</span> <span class="s1">&#39;low&#39;</span><span class="p">,</span> <span class="s1">&#39;close&#39;</span><span class="p">,</span> <span class="s1">&#39;volume&#39;</span><span class="p">])</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">data</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@asynctools</span><span class="o">.</span><span class="n">multitasking</span><span class="o">.</span><span class="n">task</span>
+    <span class="k">def</span> <span class="nf">_tick_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tick</span><span class="p">,</span> <span class="n">stale_tick</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cancel_expired_pending_orders</span><span class="p">()</span>
+
+        <span class="c1"># tick symbol</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="n">tick</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last_price</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tick</span><span class="p">[</span><span class="s1">&#39;last&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="c1"># work on copy</span>
+        <span class="n">self_ticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+        <span class="c1"># initial value</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">record_ts</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">record_ts</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;S&quot;</span><span class="p">,</span> <span class="s2">&quot;K&quot;</span><span class="p">,</span> <span class="s2">&quot;V&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_window</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">,</span> <span class="n">tick</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">tick_window</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">self_ticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_window</span><span class="p">(</span>
+                    <span class="n">self_ticks</span><span class="p">,</span> <span class="n">tick</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">tick_window</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_thread_safe_merge</span><span class="p">(</span>
+                    <span class="n">symbol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">,</span> <span class="n">self_ticks</span><span class="p">)</span>  <span class="c1"># assign back</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_window</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">,</span> <span class="n">tick</span><span class="p">)</span>
+            <span class="c1"># bars = tools.resample(self.ticks, self.resolution)</span>
+            <span class="n">bars</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timezone</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bars</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">tick_bar_count</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">stale_tick</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">record_ts</span> <span class="o">=</span> <span class="n">tick</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_base_bar_handler</span><span class="p">(</span><span class="n">bars</span><span class="p">[</span><span class="n">bars</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">symbol</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">:])</span>
+
+                <span class="n">window</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
+                    <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolution</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()]))</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_window_per_symbol</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">,</span> <span class="n">window</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">self_ticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_window_per_symbol</span><span class="p">(</span>
+                        <span class="n">self_ticks</span><span class="p">,</span> <span class="n">window</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_thread_safe_merge</span><span class="p">(</span>
+                        <span class="n">symbol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">,</span> <span class="n">self_ticks</span><span class="p">)</span>  <span class="c1"># assign back</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">tick_bar_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">bars</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+
+            <span class="c1"># record non time-based bars</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="p">(</span><span class="n">bars</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:])</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">stale_tick</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">symbol</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">[</span><span class="s1">&#39;symbol_group&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">symbol</span><span class="p">)]</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+                <span class="k">return</span>
+            <span class="n">tick_instrument</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_instrument</span><span class="p">(</span><span class="n">tick</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">tick_instrument</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">on_tick</span><span class="p">(</span><span class="n">tick_instrument</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_base_bar_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bar</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; non threaded bar handler (called by threaded _tick_handler) &quot;&quot;&quot;</span>
+        <span class="c1"># bar symbol</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="n">bar</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">self_bars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># work on copy</span>
+
+        <span class="n">is_tick_or_volume_bar</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">handle_bar</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;S&quot;</span><span class="p">,</span> <span class="s2">&quot;K&quot;</span><span class="p">,</span> <span class="s2">&quot;V&quot;</span><span class="p">):</span>
+            <span class="n">is_tick_or_volume_bar</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">handle_bar</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_caller</span><span class="p">(</span><span class="s2">&quot;_tick_handler&quot;</span><span class="p">)</span>
+
+        <span class="c1"># drip is also ok</span>
+        <span class="n">handle_bar</span> <span class="o">=</span> <span class="n">handle_bar</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_caller</span><span class="p">(</span><span class="s2">&quot;drip&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">is_tick_or_volume_bar</span><span class="p">:</span>
+            <span class="c1"># just add a bar (used by tick bar bandler)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">bars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_window</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">,</span> <span class="n">bar</span><span class="p">,</span>
+                                                <span class="n">window</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bar_window</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">self_bars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_window</span><span class="p">(</span><span class="n">self_bars</span><span class="p">,</span> <span class="n">bar</span><span class="p">,</span>
+                                                <span class="n">window</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bar_window</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># add the bar and resample to resolution</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">bars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_window</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">,</span> <span class="n">bar</span><span class="p">,</span>
+                                                <span class="n">window</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bar_window</span><span class="p">,</span>
+                                                <span class="n">resolution</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">self_bars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_window</span><span class="p">(</span><span class="n">self_bars</span><span class="p">,</span> <span class="n">bar</span><span class="p">,</span>
+                                                <span class="n">window</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bar_window</span><span class="p">,</span>
+                                                <span class="n">resolution</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span>
+
+        <span class="c1"># assign new data to self.bars if threaded</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_thread_safe_merge</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">,</span> <span class="n">self_bars</span><span class="p">)</span>
+
+        <span class="c1"># optimize pandas</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">[</span><span class="s1">&#39;symbol_group&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">[</span><span class="s1">&#39;symbol_group&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">[</span><span class="s1">&#39;asset_class&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">[</span><span class="s1">&#39;asset_class&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">)</span>
+
+        <span class="c1"># new bar?</span>
+        <span class="n">hash_string</span> <span class="o">=</span> <span class="n">bar</span><span class="p">[:</span><span class="mi">1</span><span class="p">][</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span>
+            <span class="nb">str</span><span class="o">.</span><span class="n">maketrans</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2"> -:+&quot;</span><span class="p">}))</span>
+        <span class="n">this_bar_hash</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">hash</span><span class="p">(</span><span class="n">hash_string</span><span class="p">))</span> <span class="o">%</span> <span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="mi">8</span><span class="p">)</span>
+
+        <span class="n">newbar</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bar_hashes</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="n">newbar</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bar_hashes</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">!=</span> <span class="n">this_bar_hash</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bar_hashes</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="n">this_bar_hash</span>
+
+        <span class="k">if</span> <span class="n">newbar</span> <span class="ow">and</span> <span class="n">handle_bar</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">symbol</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">bars</span><span class="p">[</span><span class="s1">&#39;symbol_group&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">symbol</span><span class="p">)]</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+                <span class="k">return</span>
+            <span class="n">bar_instrument</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_instrument</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">bar_instrument</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">record_ts</span> <span class="o">=</span> <span class="n">bar</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">on_bar</span><span class="p">(</span><span class="n">bar_instrument</span><span class="p">)</span>
+                <span class="c1"># if self.resolution[-1] not in (&quot;S&quot;, &quot;K&quot;, &quot;V&quot;):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="p">(</span><span class="n">bar</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@asynctools</span><span class="o">.</span><span class="n">multitasking</span><span class="o">.</span><span class="n">task</span>
+    <span class="k">def</span> <span class="nf">_bar_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bar</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; threaded version of _base_bar_handler (called by blotter&#39;s) &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_base_bar_handler</span><span class="p">(</span><span class="n">bar</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_update_window</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">df</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="c1"># resample</span>
+        <span class="k">if</span> <span class="n">resolution</span><span class="p">:</span>
+            <span class="n">tz</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">tz</span><span class="p">)</span>
+            <span class="c1"># try:</span>
+            <span class="c1">#     tz = str(df.index.tz)</span>
+            <span class="c1"># except Exception as e:</span>
+            <span class="c1">#     tz = None</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="n">tz</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># remove duplicates rows</span>
+            <span class="c1"># (handled by resample if resolution is provided)</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;_idx_&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">index</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span>
+                <span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;_idx_&#39;</span><span class="p">,</span> <span class="s1">&#39;symbol&#39;</span><span class="p">,</span> <span class="s1">&#39;symbol_group&#39;</span><span class="p">,</span> <span class="s1">&#39;asset_class&#39;</span><span class="p">],</span>
+                <span class="n">keep</span><span class="o">=</span><span class="s1">&#39;last&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s1">&#39;_idx_&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="c1"># return</span>
+        <span class="k">if</span> <span class="n">window</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">df</span>
+
+        <span class="c1"># return df[-window:]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_window_per_symbol</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">window</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="c1"># signal logging methods</span>
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_add_signal_history</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">symbol</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; Initilize signal history &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="n">symbol</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">nan</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nan</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">):]</span>
+        <span class="n">signal_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="n">symbol</span><span class="p">])</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">-</span><span class="n">signal_count</span><span class="p">:,</span> <span class="s1">&#39;signal&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="o">-</span><span class="n">signal_count</span><span class="p">:]</span>
+
+        <span class="k">return</span> <span class="n">df</span>
+
+    <span class="k">def</span> <span class="nf">_log_signal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">signal</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; Log signal</span>
+
+<span class="sd">        :Parameters:</span>
+<span class="sd">            symbol : string</span>
+<span class="sd">                instruments symbol</span>
+<span class="sd">            signal : integer</span>
+<span class="sd">                signal identifier (1, 0, -1)</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">signal</span></div>
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2016, Ran Aroussi
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+    
+
+  
+
+  <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

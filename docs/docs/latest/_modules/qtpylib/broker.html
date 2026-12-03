@@ -1,0 +1,1232 @@
+
+
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>qtpylib.broker &mdash; QTPyLib latest documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/custom.css?14.35" type="text/css" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+<script type="text/javascript" src="../../_static/custom.js?1.16"></script>
+
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> QTPyLib
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../structure.html">Library Structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../blotter.html">Getting Market Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algo.html">Writing Your Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reports.html">Reporting Web App / API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sms.html">SMS Notification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../indicators.html">Technical Indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../workflow.html">Data Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../futures.html">Futures Trading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../daemons.html">Run as a Linux Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">Legal Notice</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QTPyLib</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">Module code</a> &raquo;</li>
+        
+      <li>qtpylib.broker</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for qtpylib.broker</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="c1">#</span>
+<span class="c1"># QTPyLib: Quantitative Trading Python Library</span>
+<span class="c1"># https://github.com/ranaroussi/qtpylib</span>
+<span class="c1">#</span>
+<span class="c1"># Copyright 2016-2018 Ran Aroussi</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">#</span>
+
+<span class="kn">import</span> <span class="nn">atexit</span>
+<span class="kn">import</span> <span class="nn">hashlib</span>
+<span class="kn">import</span> <span class="nn">logging</span>
+<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span> <span class="nn">time</span>
+<span class="kn">import</span> <span class="nn">sys</span>
+
+<span class="c1"># from decimal import *</span>
+<span class="kn">import</span> <span class="nn">decimal</span>
+
+<span class="kn">from</span> <span class="nn">abc</span> <span class="k">import</span> <span class="n">ABCMeta</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span> <span class="nn">datetime</span> <span class="k">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">pymysql</span>
+<span class="kn">import</span> <span class="nn">ezibpy</span>
+
+<span class="kn">from</span> <span class="nn">qtpylib.instrument</span> <span class="k">import</span> <span class="n">Instrument</span>
+<span class="kn">from</span> <span class="nn">qtpylib</span> <span class="k">import</span> <span class="p">(</span>
+    <span class="n">tools</span><span class="p">,</span> <span class="n">sms</span>
+<span class="p">)</span>
+<span class="kn">from</span> <span class="nn">qtpylib.blotter</span> <span class="k">import</span> <span class="p">(</span>
+    <span class="n">Blotter</span><span class="p">,</span> <span class="n">load_blotter_args</span>
+<span class="p">)</span>
+
+<span class="n">decimal</span><span class="o">.</span><span class="n">getcontext</span><span class="p">()</span><span class="o">.</span><span class="n">prec</span> <span class="o">=</span> <span class="mi">5</span>
+
+
+<span class="c1"># =============================================</span>
+<span class="c1"># check min, python version</span>
+<span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&lt;</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="ne">SystemError</span><span class="p">(</span><span class="s2">&quot;QTPyLib requires Python version &gt;= 3.4&quot;</span><span class="p">)</span>
+
+<span class="c1"># =============================================</span>
+<span class="n">tools</span><span class="o">.</span><span class="n">createLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="c1"># =============================================</span>
+
+
+<div class="viewcode-block" id="Broker"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Broker">[docs]</a><span class="k">class</span> <span class="nc">Broker</span><span class="p">():</span>
+    <span class="sd">&quot;&quot;&quot;Broker class initilizer (abstracted, parent class of ``Algo``)</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">        instruments : list</span>
+<span class="sd">            List of IB contract tuples</span>
+<span class="sd">        ibclient : int</span>
+<span class="sd">            IB TWS/GW Port to use (default: 4001)</span>
+<span class="sd">        ibport : int</span>
+<span class="sd">            IB TWS/GW Client ID (default: 998)</span>
+<span class="sd">        ibserver : string</span>
+<span class="sd">            IB TWS/GW Server hostname (default: localhost)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">__metaclass__</span> <span class="o">=</span> <span class="n">ABCMeta</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instruments</span><span class="p">,</span> <span class="n">ibclient</span><span class="o">=</span><span class="mi">998</span><span class="p">,</span> <span class="n">ibport</span><span class="o">=</span><span class="mi">4001</span><span class="p">,</span> <span class="n">ibserver</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">):</span>
+
+        <span class="c1"># detect running strategy</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">strategy</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="c1"># initilize class logger</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># assign default vals if not propogated from algo</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;timezone&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">timezone</span> <span class="o">=</span> <span class="s2">&quot;UTC&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;tick_window&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tick_window</span> <span class="o">=</span> <span class="mi">1000</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;bar_window&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bar_window</span> <span class="o">=</span> <span class="mi">100</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;last_price&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">last_price</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;backtest&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;sms_numbers&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sms_numbers</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;trade_log_dir&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">trade_log_dir</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;blotter_name&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">blotter_name</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># connect to IB</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ibclient</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ibclient</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ibport</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ibport</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ibserver</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">ibserver</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span> <span class="o">=</span> <span class="n">ezibpy</span><span class="o">.</span><span class="n">ezIBpy</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">ibCallback</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibCallback</span>
+        <span class="c1"># self.ibConnect()</span>
+
+        <span class="n">connection_tries</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">connected</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">clientId</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ibclient</span><span class="p">,</span>
+                                <span class="n">port</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ibport</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ibserver</span><span class="p">)</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">connected</span><span class="p">:</span>
+                <span class="c1"># print(&#39;*&#39;, end=&quot;&quot;, flush=True)</span>
+                <span class="n">connection_tries</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="n">connection_tries</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                        <span class="s2">&quot;Cannot connect to Interactive Brokers...&quot;</span><span class="p">)</span>
+                    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Connection established...&quot;</span><span class="p">)</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># create contracts</span>
+        <span class="n">instrument_tuples_dict</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">instrument</span> <span class="ow">in</span> <span class="n">instruments</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="n">ezibpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">Contract</span><span class="p">):</span>
+                    <span class="n">instrument</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">contract_to_tuple</span><span class="p">(</span><span class="n">instrument</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">instrument</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">create_ib_tuple</span><span class="p">(</span><span class="n">instrument</span><span class="p">)</span>
+                <span class="n">contractString</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">contractString</span><span class="p">(</span><span class="n">instrument</span><span class="p">)</span>
+                <span class="n">instrument_tuples_dict</span><span class="p">[</span><span class="n">contractString</span><span class="p">]</span> <span class="o">=</span> <span class="n">instrument</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">createContract</span><span class="p">(</span><span class="n">instrument</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">instruments</span> <span class="o">=</span> <span class="n">instrument_tuples_dict</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">instruments</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">instrument_combos</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># track orders &amp; trades</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trades</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="c1"># shortcut</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">account</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">account</span>
+
+        <span class="c1"># use: self.orders.pending...</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orders</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">make_object</span><span class="p">(</span>
+            <span class="n">by_tickerid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">orders</span><span class="p">,</span>
+            <span class="n">by_symbol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">symbol_orders</span><span class="p">,</span>
+            <span class="n">pending_ttls</span><span class="o">=</span><span class="p">{},</span>
+            <span class="n">pending</span><span class="o">=</span><span class="p">{},</span>
+            <span class="n">filled</span><span class="o">=</span><span class="p">{},</span>
+            <span class="n">active</span><span class="o">=</span><span class="p">{},</span>
+            <span class="n">history</span><span class="o">=</span><span class="p">{},</span>
+            <span class="n">nextId</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">recent</span><span class="o">=</span><span class="p">{}</span>
+        <span class="p">)</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dbcurr</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dbconn</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># load blotter settings</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">blotter_args</span> <span class="o">=</span> <span class="n">load_blotter_args</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">blotter_name</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span> <span class="o">=</span> <span class="n">Blotter</span><span class="p">(</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">blotter_args</span><span class="p">)</span>
+
+        <span class="c1"># connect to mysql using blotter&#39;s settings</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">blotter_args</span><span class="p">[</span><span class="s1">&#39;dbskip&#39;</span><span class="p">]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dbconn</span> <span class="o">=</span> <span class="n">pymysql</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+                <span class="n">host</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blotter_args</span><span class="p">[</span><span class="s1">&#39;dbhost&#39;</span><span class="p">]),</span>
+                <span class="n">port</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blotter_args</span><span class="p">[</span><span class="s1">&#39;dbport&#39;</span><span class="p">]),</span>
+                <span class="n">user</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blotter_args</span><span class="p">[</span><span class="s1">&#39;dbuser&#39;</span><span class="p">]),</span>
+                <span class="n">passwd</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blotter_args</span><span class="p">[</span><span class="s1">&#39;dbpass&#39;</span><span class="p">]),</span>
+                <span class="n">db</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blotter_args</span><span class="p">[</span><span class="s1">&#39;dbname&#39;</span><span class="p">]),</span>
+                <span class="n">autocommit</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dbcurr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dbconn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+        <span class="c1"># -----------------------------------</span>
+        <span class="c1"># do stuff on exit</span>
+        <span class="n">atexit</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_on_exit</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Broker.add_instruments"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Broker.add_instruments">[docs]</a>    <span class="k">def</span> <span class="nf">add_instruments</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">instruments</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; add instruments after initialization &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">instrument</span> <span class="ow">in</span> <span class="n">instruments</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="n">ezibpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">Contract</span><span class="p">):</span>
+                <span class="n">instrument</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">contract_to_tuple</span><span class="p">(</span><span class="n">instrument</span><span class="p">)</span>
+                <span class="n">contractString</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">contractString</span><span class="p">(</span><span class="n">instrument</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">instruments</span><span class="p">[</span><span class="n">contractString</span><span class="p">]</span> <span class="o">=</span> <span class="n">instrument</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">createContract</span><span class="p">(</span><span class="n">instrument</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">instruments</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">on_fill</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    instrument group methods</span>
+<span class="sd">    used with spreads to get the group members (contratc legs) as symbols</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="Broker.register_combo"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Broker.register_combo">[docs]</a>    <span class="k">def</span> <span class="nf">register_combo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">legs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; add contracts to groups &quot;&quot;&quot;</span>
+        <span class="n">parent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">contractString</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
+        <span class="n">legs_dict</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">leg</span> <span class="ow">in</span> <span class="n">legs</span><span class="p">:</span>
+            <span class="n">leg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">contractString</span><span class="p">(</span><span class="n">leg</span><span class="p">)</span>
+            <span class="n">legs_dict</span><span class="p">[</span><span class="n">leg</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_instrument</span><span class="p">(</span><span class="n">leg</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">instrument_combos</span><span class="p">[</span><span class="n">parent</span><span class="p">]</span> <span class="o">=</span> <span class="n">legs_dict</span></div>
+
+<div class="viewcode-block" id="Broker.get_combo"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Broker.get_combo">[docs]</a>    <span class="k">def</span> <span class="nf">get_combo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; get group by child symbol &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">parent</span><span class="p">,</span> <span class="n">legs</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">instrument_combos</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">symbol</span> <span class="o">==</span> <span class="n">parent</span> <span class="ow">or</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">legs</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="k">return</span> <span class="p">{</span>
+                    <span class="s2">&quot;parent&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_instrument</span><span class="p">(</span><span class="n">parent</span><span class="p">),</span>
+                    <span class="s2">&quot;legs&quot;</span><span class="p">:</span> <span class="n">legs</span><span class="p">,</span>
+                <span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;parent&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;legs&quot;</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="p">}</span></div>
+
+    <span class="c1"># -------------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_on_exit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Algo stopped...&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Disconnecting...&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Disconnecting from MySQL...&quot;</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dbcurr</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dbconn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">ibConnect</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">clientId</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ibclient</span><span class="p">,</span>
+                            <span class="n">host</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ibserver</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ibport</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">requestPositionUpdates</span><span class="p">(</span><span class="n">subscribe</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">requestAccountUpdates</span><span class="p">(</span><span class="n">subscribe</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="c1"># @abstractmethod</span>
+    <span class="k">def</span> <span class="nf">ibCallback</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">caller</span><span class="p">,</span> <span class="n">msg</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">caller</span> <span class="o">==</span> <span class="s2">&quot;handleHistoricalData&quot;</span><span class="p">:</span>
+            <span class="c1"># transmit &quot;as-is&quot; to blotter for handling</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">blotter</span><span class="o">.</span><span class="n">ibCallback</span><span class="p">(</span><span class="s2">&quot;handleHistoricalData&quot;</span><span class="p">,</span> <span class="n">msg</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">caller</span> <span class="o">==</span> <span class="s2">&quot;handleConnectionClosed&quot;</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Lost conncetion to Interactive Brokers...&quot;</span><span class="p">)</span>
+
+            <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">connected</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ibConnect</span><span class="p">()</span>
+                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.3</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">connected</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Connection established...&quot;</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">caller</span> <span class="o">==</span> <span class="s2">&quot;handleOrders&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;orders&quot;</span><span class="p">):</span>
+                <span class="k">return</span>
+
+            <span class="k">if</span> <span class="n">msg</span><span class="o">.</span><span class="n">typeName</span> <span class="o">==</span> <span class="n">ezibpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">dataTypes</span><span class="p">[</span><span class="s2">&quot;MSG_TYPE_OPEN_ORDER_END&quot;</span><span class="p">]:</span>
+                <span class="k">return</span>
+
+            <span class="c1"># order canceled? do some cleanup</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s1">&#39;status&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">&quot;CANCELLED&quot;</span> <span class="ow">in</span> <span class="n">msg</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">upper</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">msg</span><span class="o">.</span><span class="n">orderId</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                    <span class="n">symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending_ttls</span><span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">orderId</span><span class="p">]</span>
+                    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">orderId</span><span class="p">]</span>
+                    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="s1">&#39;orderId&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">msg</span><span class="o">.</span><span class="n">orderId</span><span class="p">:</span>
+                            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span>
+                    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">return</span>
+
+            <span class="c1"># continue...</span>
+
+            <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">orders</span><span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">orderId</span><span class="p">]</span>
+
+            <span class="c1"># print(&quot;***********************\n\n&quot;, order, &quot;\n\n***********************&quot;)</span>
+            <span class="n">orderId</span> <span class="o">=</span> <span class="n">msg</span><span class="o">.</span><span class="n">orderId</span>
+            <span class="n">symbol</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s2">&quot;symbol&quot;</span><span class="p">]</span>
+
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">quantity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;quantity&#39;</span><span class="p">]</span>
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="n">quantity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="n">order</span><span class="p">[</span><span class="s1">&#39;parentId&#39;</span><span class="p">]][</span><span class="s1">&#39;quantity&#39;</span><span class="p">]</span>
+                    <span class="c1"># ^^ for child orders auto-created by ezibpy</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="n">quantity</span> <span class="o">=</span> <span class="mi">1</span>
+
+            <span class="c1"># update pending order to the time actually submitted</span>
+            <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s2">&quot;status&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;OPENED&quot;</span><span class="p">,</span> <span class="s2">&quot;SUBMITTED&quot;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">orderId</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending_ttls</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_update_pending_order</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">,</span>
+                                               <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending_ttls</span><span class="p">[</span><span class="n">orderId</span><span class="p">],</span>
+                                               <span class="n">quantity</span><span class="p">)</span>
+
+            <span class="k">elif</span> <span class="n">order</span><span class="p">[</span><span class="s2">&quot;status&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;FILLED&quot;</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_update_order_history</span><span class="p">(</span>
+                    <span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">,</span> <span class="n">quantity</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_expire_pending_order</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_cancel_orphan_orders</span><span class="p">(</span><span class="n">orderId</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_register_trade</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+
+                <span class="c1"># filled</span>
+                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.005</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">on_fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_instrument</span><span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]),</span> <span class="n">order</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_register_trade</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; constructs trade info from order data &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">:</span>
+            <span class="n">orderId</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">orderId</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;parentId&#39;</span><span class="p">]</span>
+        <span class="c1"># entry / exit?</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s2">&quot;symbol&quot;</span><span class="p">]</span>
+        <span class="n">order_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">]</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_positions</span><span class="p">(</span><span class="n">symbol</span><span class="p">)[</span><span class="s1">&#39;position&#39;</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">position</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># entry</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;action&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;ENTRY&quot;</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">position</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;entry_time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">datetime_to_timezone</span><span class="p">(</span>
+                <span class="n">order</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">])</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;entry_order&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;order_type&#39;</span><span class="p">]</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;avgFillPrice&#39;</span><span class="p">]</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_reason&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;action&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;EXIT&quot;</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">datetime_to_timezone</span><span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">])</span>
+            <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;avgFillPrice&#39;</span><span class="p">]</span>
+
+            <span class="c1"># target / stop?</span>
+            <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;targetOrderId&#39;</span><span class="p">]:</span>
+                <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_reason&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;TARGET&quot;</span>
+            <span class="k">elif</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;stopOrderId&#39;</span><span class="p">]:</span>
+                <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_reason&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;STOP&quot;</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_reason&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;SIGNAL&quot;</span>
+
+            <span class="c1"># remove from collection</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">order_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="c1"># trade identifier</span>
+        <span class="n">tradeId</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">strategy</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">+</span> <span class="s1">&#39;_&#39;</span> <span class="o">+</span> <span class="n">symbol</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="n">tradeId</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha1</span><span class="p">(</span><span class="n">tradeId</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+        <span class="c1"># existing trade?</span>
+        <span class="k">if</span> <span class="n">tradeId</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;strategy&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">strategy</span><span class="p">,</span>
+                <span class="s2">&quot;action&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;action&#39;</span><span class="p">],</span>
+                <span class="s2">&quot;quantity&quot;</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">]),</span>
+                <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">],</span>
+                <span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s2">&quot;symbol&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="s2">&quot;direction&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">],</span>
+                <span class="s2">&quot;entry_time&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s2">&quot;exit_time&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s2">&quot;duration&quot;</span><span class="p">:</span> <span class="s2">&quot;0s&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;exit_reason&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_reason&#39;</span><span class="p">],</span>
+                <span class="s2">&quot;order_type&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;order_type&#39;</span><span class="p">],</span>
+                <span class="s2">&quot;market_price&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;price&#39;</span><span class="p">],</span>
+                <span class="s2">&quot;target&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;target&#39;</span><span class="p">],</span>
+                <span class="s2">&quot;stop&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;initial_stop&#39;</span><span class="p">],</span>
+                <span class="s2">&quot;entry_price&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="s2">&quot;exit_price&quot;</span><span class="p">:</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">],</span>
+                <span class="s2">&quot;realized_pnl&quot;</span><span class="p">:</span> <span class="mi">0</span>
+            <span class="p">}</span>
+            <span class="k">if</span> <span class="s2">&quot;entry_time&quot;</span> <span class="ow">in</span> <span class="n">order_data</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s2">&quot;entry_time&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;entry_time&#39;</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s2">&quot;entry_price&quot;</span> <span class="ow">in</span> <span class="n">order_data</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s2">&quot;entry_price&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># self.active_trades[tradeId][&#39;direction&#39;]   = order_data[&#39;direction&#39;]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s1">&#39;action&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;action&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s1">&#39;position&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s1">&#39;exit_price&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s1">&#39;exit_reason&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_reason&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s1">&#39;exit_time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order_data</span><span class="p">[</span><span class="s1">&#39;exit_time&#39;</span><span class="p">]</span>
+
+            <span class="c1"># calculate trade duration</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">delta</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s1">&#39;exit_time&#39;</span><span class="p">]</span> <span class="o">-</span>
+                             <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s1">&#39;entry_time&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">())</span>
+                <span class="n">days</span><span class="p">,</span> <span class="n">remainder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="mi">86400</span><span class="p">)</span>
+                <span class="n">hours</span><span class="p">,</span> <span class="n">remainder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">remainder</span><span class="p">,</span> <span class="mi">3600</span><span class="p">)</span>
+                <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">remainder</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+                <span class="n">duration</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">d </span><span class="si">%s</span><span class="s1">h </span><span class="si">%s</span><span class="s1">m </span><span class="si">%s</span><span class="s1">s&#39;</span> <span class="o">%</span>
+                            <span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s1">&#39;duration&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">duration</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+                    <span class="s2">&quot;0d &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;0h &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;0m &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="n">trade</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;SELL&quot;</span><span class="p">:</span>
+                    <span class="n">pnl</span> <span class="o">=</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">pnl</span> <span class="o">=</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">]</span>
+
+                <span class="n">pnl</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">to_decimal</span><span class="p">(</span><span class="n">pnl</span><span class="p">)</span>
+                <span class="c1"># print(&quot;1)&quot;, pnl)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">][</span><span class="s1">&#39;realized_pnl&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pnl</span>
+
+        <span class="c1"># print(&quot;\n\n-----------------&quot;)</span>
+        <span class="c1"># print(self.active_trades[tradeId])</span>
+        <span class="c1"># print(&quot;-----------------\n\n&quot;)</span>
+
+        <span class="c1"># get trade</span>
+        <span class="n">trade</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+        <span class="c1"># sms trades</span>
+        <span class="n">sms</span><span class="o">.</span><span class="n">_send_trade</span><span class="p">(</span><span class="n">trade</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">sms_numbers</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">timezone</span><span class="p">)</span>
+
+        <span class="c1"># rename trade direction</span>
+        <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+            <span class="s2">&quot;BUY&quot;</span><span class="p">,</span> <span class="s2">&quot;LONG&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;SELL&quot;</span><span class="p">,</span> <span class="s2">&quot;SHORT&quot;</span><span class="p">)</span>
+
+        <span class="c1"># log</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_trade</span><span class="p">(</span><span class="n">trade</span><span class="p">)</span>
+
+        <span class="c1"># remove from active trades and add to trade</span>
+        <span class="k">if</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;action&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;EXIT&quot;</span><span class="p">:</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="p">[</span><span class="n">tradeId</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">trades</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trade</span><span class="p">)</span>
+
+        <span class="c1"># return trade</span>
+        <span class="k">return</span> <span class="n">trade</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">log_trade</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trade</span><span class="p">):</span>
+
+        <span class="c1"># first trade is an exit?</span>
+        <span class="k">if</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_time&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="c1"># connection established</span>
+        <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dbconn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dbcurr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+
+            <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;INSERT INTO trades (</span>
+<span class="s2">                `algo`, `symbol`, `direction`,`quantity`,</span>
+<span class="s2">                `entry_time`, `exit_time`, `exit_reason`,</span>
+<span class="s2">                `order_type`, `market_price`, `target`, `stop`,</span>
+<span class="s2">                `entry_price`, `exit_price`, `realized_pnl`)</span>
+<span class="s2">                VALUES (</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">,</span><span class="si">%s</span><span class="s2">)</span>
+<span class="s2">                ON DUPLICATE KEY UPDATE</span>
+<span class="s2">                    `algo`=</span><span class="si">%s</span><span class="s2">, `symbol`=</span><span class="si">%s</span><span class="s2">, `direction`=</span><span class="si">%s</span><span class="s2">, `quantity`=</span><span class="si">%s</span><span class="s2">,</span>
+<span class="s2">                    `entry_time`=</span><span class="si">%s</span><span class="s2">, `exit_time`=</span><span class="si">%s</span><span class="s2">, `exit_reason`=</span><span class="si">%s</span><span class="s2">,</span>
+<span class="s2">                    `order_type`=</span><span class="si">%s</span><span class="s2">, `market_price`=</span><span class="si">%s</span><span class="s2">, `target`=</span><span class="si">%s</span><span class="s2">, `stop`=</span><span class="si">%s</span><span class="s2">,</span>
+<span class="s2">                    `entry_price`=</span><span class="si">%s</span><span class="s2">, `exit_price`=</span><span class="si">%s</span><span class="s2">, `realized_pnl`=</span><span class="si">%s</span><span class="s2"></span>
+<span class="s2">                &quot;&quot;&quot;</span>
+
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_time&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span>
+                    <span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S.</span><span class="si">%f</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_time&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span>
+                    <span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S.</span><span class="si">%f</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="c1"># all strings</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">trade</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">trade</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">dbcurr</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;strategy&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;quantity&#39;</span><span class="p">],</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_time&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_time&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_reason&#39;</span><span class="p">],</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;order_type&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;market_price&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;target&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;stop&#39;</span><span class="p">],</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;realized_pnl&#39;</span><span class="p">],</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;strategy&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;quantity&#39;</span><span class="p">],</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_time&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_time&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_reason&#39;</span><span class="p">],</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;order_type&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;market_price&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;target&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;stop&#39;</span><span class="p">],</span>
+                <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">],</span> <span class="n">trade</span><span class="p">[</span><span class="s1">&#39;realized_pnl&#39;</span><span class="p">]</span>
+            <span class="p">))</span>
+
+            <span class="c1"># commit</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dbconn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">trade_log_dir</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">trade_log_dir</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">trade_log_dir</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;//&#39;</span><span class="p">,</span> <span class="s1">&#39;/&#39;</span><span class="p">)</span>
+            <span class="n">trade_log_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">trade_log_dir</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">strategy</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">+</span> <span class="s2">&quot;_&quot;</span> <span class="o">+</span> \
+                <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y%m</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.csv&quot;</span>
+
+            <span class="c1"># convert None to empty string !!</span>
+            <span class="n">trade</span><span class="o">.</span><span class="n">update</span><span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">trade</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>
+
+            <span class="c1"># create df</span>
+            <span class="n">trade_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">trade</span><span class="p">)[[</span>
+                <span class="s1">&#39;strategy&#39;</span><span class="p">,</span> <span class="s1">&#39;symbol&#39;</span><span class="p">,</span> <span class="s1">&#39;direction&#39;</span><span class="p">,</span> <span class="s1">&#39;quantity&#39;</span><span class="p">,</span> <span class="s1">&#39;entry_time&#39;</span><span class="p">,</span>
+                <span class="s1">&#39;exit_time&#39;</span><span class="p">,</span> <span class="s1">&#39;exit_reason&#39;</span><span class="p">,</span> <span class="s1">&#39;order_type&#39;</span><span class="p">,</span> <span class="s1">&#39;market_price&#39;</span><span class="p">,</span> <span class="s1">&#39;target&#39;</span><span class="p">,</span>
+                <span class="s1">&#39;stop&#39;</span><span class="p">,</span> <span class="s1">&#39;entry_price&#39;</span><span class="p">,</span> <span class="s1">&#39;exit_price&#39;</span><span class="p">,</span> <span class="s1">&#39;realized_pnl&#39;</span>
+            <span class="p">]]</span>
+
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">trade_log_path</span><span class="p">):</span>
+                <span class="n">trades</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">trade_log_path</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="n">trades</span> <span class="o">=</span> <span class="n">trades</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trade_df</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">trades</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s1">&#39;entry_time&#39;</span><span class="p">,</span> <span class="s1">&#39;symbol&#39;</span><span class="p">,</span> <span class="s1">&#39;strategy&#39;</span><span class="p">],</span>
+                                       <span class="n">keep</span><span class="o">=</span><span class="s2">&quot;last&quot;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">trades</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">trade_log_path</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="n">tools</span><span class="o">.</span><span class="n">chmod</span><span class="p">(</span><span class="n">trade_log_path</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">trade_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">trade_log_path</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="n">tools</span><span class="o">.</span><span class="n">chmod</span><span class="p">(</span><span class="n">trade_log_path</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">active_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">order_type</span><span class="o">=</span><span class="s2">&quot;STOP&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">orderId</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="n">symbol</span><span class="p">]:</span>
+                <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="n">orderId</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;order_type&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="n">order_type</span><span class="o">.</span><span class="n">upper</span><span class="p">():</span>
+                    <span class="k">return</span> <span class="n">order</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">_get_locals</span><span class="p">(</span><span class="n">local_params</span><span class="p">):</span>
+        <span class="k">del</span> <span class="n">local_params</span><span class="p">[</span><span class="s1">&#39;self&#39;</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">local_params</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_create_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="n">quantity</span><span class="p">,</span> <span class="n">order_type</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+                      <span class="n">limit_price</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">expiry</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">orderId</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                      <span class="n">initial_stop</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">trail_stop_at</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">trail_stop_by</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                      <span class="n">stop_limit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">trail_stop_type</span><span class="o">=</span><span class="s1">&#39;percent&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+        <span class="c1"># fix prices to comply with contract&#39;s min-tick</span>
+        <span class="n">ticksize</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_contract_details</span><span class="p">(</span><span class="n">symbol</span><span class="p">)[</span><span class="s1">&#39;m_minTick&#39;</span><span class="p">]</span>
+        <span class="n">limit_price</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">round_to_fraction</span><span class="p">(</span><span class="n">limit_price</span><span class="p">,</span> <span class="n">ticksize</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">round_to_fraction</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">ticksize</span><span class="p">)</span>
+        <span class="n">initial_stop</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">round_to_fraction</span><span class="p">(</span><span class="n">initial_stop</span><span class="p">,</span> <span class="n">ticksize</span><span class="p">)</span>
+        <span class="n">trail_stop_at</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">round_to_fraction</span><span class="p">(</span><span class="n">trail_stop_at</span><span class="p">,</span> <span class="n">ticksize</span><span class="p">)</span>
+        <span class="n">trail_stop_by</span> <span class="o">=</span> <span class="n">tools</span><span class="o">.</span><span class="n">round_to_fraction</span><span class="p">(</span><span class="n">trail_stop_by</span><span class="p">,</span> <span class="n">ticksize</span><span class="p">)</span>
+        <span class="n">trail_stop_type</span> <span class="o">=</span> <span class="s2">&quot;amount&quot;</span> <span class="k">if</span> <span class="n">trail_stop_type</span> <span class="o">==</span> <span class="s2">&quot;amount&quot;</span> <span class="k">else</span> <span class="s2">&quot;percent&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;CREATE ORDER: </span><span class="si">%s</span><span class="s1"> </span><span class="si">%4d</span><span class="s1"> </span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span>
+                              <span class="n">quantity</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">locals</span><span class="p">(),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">))</span>
+
+        <span class="c1"># force BUY/SELL (not LONG/SHORT)</span>
+        <span class="n">direction</span> <span class="o">=</span> <span class="n">direction</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;LONG&quot;</span><span class="p">,</span> <span class="s2">&quot;BUY&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;SHORT&quot;</span><span class="p">,</span> <span class="s2">&quot;SELL&quot;</span><span class="p">)</span>
+
+        <span class="c1"># modify order?</span>
+        <span class="k">if</span> <span class="n">order_type</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;MODIFY&quot;</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">modify_order</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">,</span> <span class="n">quantity</span><span class="p">,</span> <span class="n">limit_price</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="c1"># continue...</span>
+
+        <span class="k">if</span> <span class="s2">&quot;stoploss&quot;</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="n">initial_stop</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">initial_stop</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;stoploss&#39;</span><span class="p">]</span>
+
+        <span class="n">order_type</span> <span class="o">=</span> <span class="s2">&quot;MARKET&quot;</span> <span class="k">if</span> <span class="n">limit_price</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;LIMIT&quot;</span>
+        <span class="n">fillorkill</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;fillorkill&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="s2">&quot;fillorkill&quot;</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="n">iceberg</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;iceberg&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="s2">&quot;iceberg&quot;</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="n">tif</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;tif&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="s2">&quot;tif&quot;</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="k">else</span> <span class="s2">&quot;DAY&quot;</span>
+
+        <span class="c1"># clear expired pending orders</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cancel_expired_pending_orders</span><span class="p">()</span>
+
+        <span class="c1"># don&#39;t submit order if a pending one is waiting</span>
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s1">&#39;Not submitting </span><span class="si">%s</span><span class="s1"> order, orders pending: </span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="c1"># continue...</span>
+        <span class="n">order_quantity</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">quantity</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">direction</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;SELL&quot;</span><span class="p">:</span>
+            <span class="n">order_quantity</span> <span class="o">=</span> <span class="o">-</span><span class="n">order_quantity</span>
+
+        <span class="n">contract</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_contract</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+
+        <span class="c1"># is bracket order</span>
+        <span class="n">bracket</span> <span class="o">=</span> <span class="p">(</span><span class="n">target</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">initial_stop</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span>
+            <span class="n">trail_stop_at</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">trail_stop_by</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+
+        <span class="c1"># create &amp; submit order</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">bracket</span><span class="p">:</span>
+            <span class="c1"># simple order</span>
+            <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">createOrder</span><span class="p">(</span><span class="n">order_quantity</span><span class="p">,</span> <span class="n">limit_price</span><span class="p">,</span>
+                                            <span class="n">fillorkill</span><span class="o">=</span><span class="n">fillorkill</span><span class="p">,</span>
+                                            <span class="n">iceberg</span><span class="o">=</span><span class="n">iceberg</span><span class="p">,</span>
+                                            <span class="n">tif</span><span class="o">=</span><span class="n">tif</span><span class="p">)</span>
+
+            <span class="n">orderId</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">placeOrder</span><span class="p">(</span><span class="n">contract</span><span class="p">,</span> <span class="n">order</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log_broker</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;PLACE ORDER: </span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">tools</span><span class="o">.</span><span class="n">contract_to_dict</span><span class="p">(</span>
+                <span class="n">contract</span><span class="p">),</span> <span class="n">tools</span><span class="o">.</span><span class="n">order_to_dict</span><span class="p">(</span><span class="n">order</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># bracket order</span>
+            <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">createBracketOrder</span><span class="p">(</span><span class="n">contract</span><span class="p">,</span> <span class="n">order_quantity</span><span class="p">,</span>
+                                                   <span class="n">entry</span><span class="o">=</span><span class="n">limit_price</span><span class="p">,</span>
+                                                   <span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span>
+                                                   <span class="n">stop</span><span class="o">=</span><span class="n">initial_stop</span><span class="p">,</span>
+                                                   <span class="n">stop_limit</span><span class="o">=</span><span class="n">stop_limit</span><span class="p">,</span>
+                                                   <span class="n">fillorkill</span><span class="o">=</span><span class="n">fillorkill</span><span class="p">,</span>
+                                                   <span class="n">iceberg</span><span class="o">=</span><span class="n">iceberg</span><span class="p">,</span>
+                                                   <span class="n">tif</span><span class="o">=</span><span class="n">tif</span><span class="p">)</span>
+            <span class="n">orderId</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s2">&quot;entryOrderId&quot;</span><span class="p">]</span>
+
+            <span class="c1"># triggered trailing stop?</span>
+            <span class="k">if</span> <span class="n">trail_stop_by</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">trail_stop_at</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">trail_stop_params</span> <span class="o">=</span> <span class="p">{</span>
+                    <span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="n">symbol</span><span class="p">,</span>
+                    <span class="s2">&quot;quantity&quot;</span><span class="p">:</span> <span class="o">-</span><span class="n">order_quantity</span><span class="p">,</span>
+                    <span class="s2">&quot;triggerPrice&quot;</span><span class="p">:</span> <span class="n">trail_stop_at</span><span class="p">,</span>
+                    <span class="s2">&quot;parentId&quot;</span><span class="p">:</span> <span class="n">order</span><span class="p">[</span><span class="s2">&quot;entryOrderId&quot;</span><span class="p">],</span>
+                    <span class="s2">&quot;stopOrderId&quot;</span><span class="p">:</span> <span class="n">order</span><span class="p">[</span><span class="s2">&quot;stopOrderId&quot;</span><span class="p">]</span>
+                <span class="p">}</span>
+                <span class="k">if</span> <span class="n">trail_stop_type</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span>
+                    <span class="n">trail_stop_params</span><span class="p">[</span><span class="s2">&quot;trailAmount&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">trail_stop_by</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">trail_stop_params</span><span class="p">[</span><span class="s2">&quot;trailPercent&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">trail_stop_by</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">createTriggerableTrailingStop</span><span class="p">(</span><span class="o">**</span><span class="n">trail_stop_params</span><span class="p">)</span>
+
+            <span class="c1"># add all orders to history</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_order_history</span><span class="p">(</span><span class="n">symbol</span><span class="o">=</span><span class="n">symbol</span><span class="p">,</span>
+                                       <span class="n">orderId</span><span class="o">=</span><span class="n">order</span><span class="p">[</span><span class="s2">&quot;entryOrderId&quot;</span><span class="p">],</span>
+                                       <span class="n">quantity</span><span class="o">=</span><span class="n">order_quantity</span><span class="p">,</span>
+                                       <span class="n">order_type</span><span class="o">=</span><span class="s1">&#39;ENTRY&#39;</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_order_history</span><span class="p">(</span><span class="n">symbol</span><span class="o">=</span><span class="n">symbol</span><span class="p">,</span>
+                                       <span class="n">orderId</span><span class="o">=</span><span class="n">order</span><span class="p">[</span><span class="s2">&quot;targetOrderId&quot;</span><span class="p">],</span>
+                                       <span class="n">quantity</span><span class="o">=-</span><span class="n">order_quantity</span><span class="p">,</span>
+                                       <span class="n">order_type</span><span class="o">=</span><span class="s1">&#39;TARGET&#39;</span><span class="p">,</span>
+                                       <span class="n">parentId</span><span class="o">=</span><span class="n">order</span><span class="p">[</span><span class="s2">&quot;entryOrderId&quot;</span><span class="p">])</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_order_history</span><span class="p">(</span><span class="n">symbol</span><span class="o">=</span><span class="n">symbol</span><span class="p">,</span>
+                                       <span class="n">orderId</span><span class="o">=</span><span class="n">order</span><span class="p">[</span><span class="s2">&quot;stopOrderId&quot;</span><span class="p">],</span>
+                                       <span class="n">quantity</span><span class="o">=-</span><span class="n">order_quantity</span><span class="p">,</span>
+                                       <span class="n">order_type</span><span class="o">=</span><span class="s1">&#39;STOP&#39;</span><span class="p">,</span>
+                                       <span class="n">parentId</span><span class="o">=</span><span class="n">order</span><span class="p">[</span><span class="s2">&quot;entryOrderId&quot;</span><span class="p">])</span>
+
+        <span class="c1"># have original params available for FILL event</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_locals</span><span class="p">(</span><span class="nb">locals</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;targetOrderId&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;stopOrderId&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">if</span> <span class="n">bracket</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;targetOrderId&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s2">&quot;targetOrderId&quot;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;stopOrderId&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s2">&quot;stopOrderId&quot;</span><span class="p">]</span>
+
+        <span class="c1"># append market price at the time of order</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;price&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_price</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;price&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="c1"># add orderId / ttl to (auto-adds to history)</span>
+        <span class="n">expiry</span> <span class="o">=</span> <span class="n">expiry</span> <span class="o">*</span> <span class="mi">1000</span> <span class="k">if</span> <span class="n">expiry</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">60000</span>  <span class="c1"># 1min</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_update_pending_order</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">,</span> <span class="n">expiry</span><span class="p">,</span> <span class="n">order_quantity</span><span class="p">)</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_cancel_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">orderId</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">orderId</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">orderId</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">cancelOrder</span><span class="p">(</span><span class="n">orderId</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">modify_order_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">,</span> <span class="n">entry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                           <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+        <span class="n">order_group</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">recent</span><span class="p">[</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;order&#39;</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">modify_order</span><span class="p">(</span>
+                <span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">,</span> <span class="n">limit_price</span><span class="o">=</span><span class="n">entry</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="n">quantity</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">modify_order</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">order_group</span><span class="p">[</span><span class="s1">&#39;targetOrderId&#39;</span><span class="p">],</span>
+                              <span class="n">limit_price</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="n">quantity</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">stop_quantity</span> <span class="o">=</span> <span class="n">quantity</span> <span class="o">*</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">quantity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">modify_order</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">order_group</span><span class="p">[</span><span class="s1">&#39;stopOrderId&#39;</span><span class="p">],</span>
+                              <span class="n">limit_price</span><span class="o">=</span><span class="n">stop</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="n">stop_quantity</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">modify_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">limit_price</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">quantity</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">limit_price</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">historyOrderId</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="n">symbol</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">historyOrderId</span> <span class="o">==</span> <span class="n">orderId</span><span class="p">:</span>
+                    <span class="n">order_quantity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="n">orderId</span><span class="p">][</span><span class="s1">&#39;quantity&#39;</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">quantity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">order_quantity</span> <span class="o">=</span> <span class="n">quantity</span>
+
+                    <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="n">orderId</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;order_type&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;STOP&quot;</span><span class="p">:</span>
+                        <span class="n">new_order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">createStopOrder</span><span class="p">(</span>
+                            <span class="n">quantity</span><span class="o">=</span><span class="n">order_quantity</span><span class="p">,</span>
+                            <span class="n">parentId</span><span class="o">=</span><span class="n">order</span><span class="p">[</span><span class="s1">&#39;parentId&#39;</span><span class="p">],</span>
+                            <span class="n">stop</span><span class="o">=</span><span class="n">limit_price</span><span class="p">,</span>
+                            <span class="n">trail</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                            <span class="n">transmit</span><span class="o">=</span><span class="kc">True</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">new_order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">createOrder</span><span class="p">(</span>
+                            <span class="n">order_quantity</span><span class="p">,</span> <span class="n">limit_price</span><span class="p">)</span>
+
+                        <span class="c1"># child order?</span>
+                        <span class="k">if</span> <span class="s2">&quot;parentId&quot;</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
+                            <span class="n">new_order</span><span class="o">.</span><span class="n">parentId</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;parentId&#39;</span><span class="p">]</span>
+
+                    <span class="c1">#  send order</span>
+                    <span class="n">contract</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_contract</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">placeOrder</span><span class="p">(</span>
+                        <span class="n">contract</span><span class="p">,</span> <span class="n">new_order</span><span class="p">,</span> <span class="n">orderId</span><span class="o">=</span><span class="n">orderId</span><span class="p">)</span>
+                    <span class="k">break</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">_milliseconds_delta</span><span class="p">(</span><span class="n">delta</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">delta</span><span class="o">.</span><span class="n">days</span> <span class="o">*</span> <span class="mi">86400000</span> <span class="o">+</span> <span class="n">delta</span><span class="o">.</span><span class="n">seconds</span> <span class="o">*</span> <span class="mi">1000</span> <span class="o">+</span> <span class="n">delta</span><span class="o">.</span><span class="n">microseconds</span> <span class="o">/</span> <span class="mi">1000</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_cancel_orphan_orders</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">orderId</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; cancel child orders when parent is gone &quot;&quot;&quot;</span>
+        <span class="n">orders</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">orders</span>
+        <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">:</span>
+            <span class="n">order</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s1">&#39;parentId&#39;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">orderId</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">cancelOrder</span><span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">])</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_cancel_expired_pending_orders</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot; expires pending orders &quot;&quot;&quot;</span>
+        <span class="c1"># use a copy to prevent errors</span>
+        <span class="n">pending</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">:</span>
+            <span class="n">orderId</span> <span class="o">=</span> <span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="s2">&quot;orderId&quot;</span><span class="p">]</span>
+            <span class="n">expiration</span> <span class="o">=</span> <span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="s2">&quot;expires&quot;</span><span class="p">]</span>
+
+            <span class="n">delta</span> <span class="o">=</span> <span class="n">expiration</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+            <span class="n">delta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_milliseconds_delta</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span>
+
+            <span class="c1"># cancel order if expired</span>
+            <span class="k">if</span> <span class="n">delta</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">cancelOrder</span><span class="p">(</span><span class="n">orderId</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">orderId</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending_ttls</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">orderId</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending_ttls</span><span class="p">:</span>
+                        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending_ttls</span><span class="p">[</span><span class="n">orderId</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="s1">&#39;orderId&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">orderId</span><span class="p">:</span>
+                            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span>
+
+    <span class="c1"># ---------------------------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_expire_pending_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">cancelOrder</span><span class="p">(</span><span class="n">orderId</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">orderId</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending_ttls</span><span class="p">:</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending_ttls</span><span class="p">[</span><span class="n">orderId</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="s1">&#39;orderId&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">orderId</span><span class="p">:</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span>
+
+    <span class="c1"># ---------------------------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_update_pending_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">,</span> <span class="n">expiry</span><span class="p">,</span> <span class="n">quantity</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;orderId&quot;</span><span class="p">:</span> <span class="n">orderId</span><span class="p">,</span>
+            <span class="s2">&quot;quantity&quot;</span><span class="p">:</span> <span class="n">quantity</span><span class="p">,</span>
+            <span class="c1"># &quot;created&quot;: datetime.now(),</span>
+            <span class="s2">&quot;expires&quot;</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">milliseconds</span><span class="o">=</span><span class="n">expiry</span><span class="p">)</span>
+        <span class="p">}</span>
+
+        <span class="c1"># ibCallback needs this to update with submittion time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending_ttls</span><span class="p">[</span><span class="n">orderId</span><span class="p">]</span> <span class="o">=</span> <span class="n">expiry</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_update_order_history</span><span class="p">(</span>
+            <span class="n">symbol</span><span class="o">=</span><span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="o">=</span><span class="n">orderId</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="n">quantity</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------------------------</span>
+    <span class="k">def</span> <span class="nf">_update_order_history</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">orderId</span><span class="p">,</span> <span class="n">quantity</span><span class="p">,</span>
+                              <span class="n">order_type</span><span class="o">=</span><span class="s1">&#39;entry&#39;</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">parentId</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="n">symbol</span><span class="p">][</span><span class="n">orderId</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;orderId&quot;</span><span class="p">:</span> <span class="n">orderId</span><span class="p">,</span>
+            <span class="s2">&quot;quantity&quot;</span><span class="p">:</span> <span class="n">quantity</span><span class="p">,</span>
+            <span class="s2">&quot;order_type&quot;</span><span class="p">:</span> <span class="n">order_type</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span>
+            <span class="s2">&quot;filled&quot;</span><span class="p">:</span> <span class="n">filled</span><span class="p">,</span>
+            <span class="s2">&quot;parentId&quot;</span><span class="p">:</span> <span class="n">parentId</span>
+        <span class="p">}</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="c1"># UTILITY FUNCTIONS</span>
+    <span class="c1"># ---------------------------------------</span>
+<div class="viewcode-block" id="Broker.get_instrument"><a class="viewcode-back" href="../../api.html#qtpylib.algo.Broker.get_instrument">[docs]</a>    <span class="k">def</span> <span class="nf">get_instrument</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        A string subclass that provides easy access to misc</span>
+<span class="sd">        symbol-related methods and information using shorthand.</span>
+<span class="sd">        Refer to the `Instruments API &lt;#instrument-api&gt;`_</span>
+<span class="sd">        for available methods and properties</span>
+
+<span class="sd">        Call from within your strategy:</span>
+<span class="sd">        ``instrument = self.get_instrument(&quot;SYMBOL&quot;)``</span>
+
+<span class="sd">        :Parameters:</span>
+<span class="sd">            symbol : string</span>
+<span class="sd">                instrument symbol</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">instrument</span> <span class="o">=</span> <span class="n">Instrument</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">))</span>
+        <span class="n">instrument</span><span class="o">.</span><span class="n">_set_parent</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">instrument</span><span class="o">.</span><span class="n">_set_windows</span><span class="p">(</span><span class="n">ticks</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">tick_window</span><span class="p">,</span> <span class="n">bars</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bar_window</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">instrument</span></div>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">get_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+                <span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol</span><span class="p">[:</span><span class="mi">1</span><span class="p">][</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">symbol</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">get_account</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">account</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">get_contract</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">contracts</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">tickerId</span><span class="p">(</span><span class="n">symbol</span><span class="p">)]</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">get_contract_details</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">contractDetails</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">get_tickerId</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">tickerId</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">get_orders</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">):</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">by_symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">group_orders</span><span class="p">(</span><span class="s2">&quot;symbol&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">by_symbol</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">by_symbol</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="p">{}</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">get_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="p">):</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backtest</span><span class="p">:</span>
+            <span class="n">position</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">avgCost</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">datastore</span><span class="o">.</span><span class="n">recorded</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">datastore</span><span class="o">.</span><span class="n">recorded</span>
+                <span class="n">col</span> <span class="o">=</span> <span class="n">symbol</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">+</span> <span class="s1">&#39;_POSITION&#39;</span>
+                <span class="n">position</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">position</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">pos</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+                    <span class="n">avgCost</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">pos</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+                                   <span class="p">][</span><span class="n">symbol</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">+</span> <span class="s1">&#39;_OPEN&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">return</span> <span class="p">{</span>
+                    <span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="n">symbol</span><span class="p">,</span>
+                    <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="n">position</span><span class="p">,</span>
+                    <span class="s2">&quot;avgCost&quot;</span><span class="p">:</span>  <span class="n">avgCost</span><span class="p">,</span>
+                    <span class="s2">&quot;account&quot;</span><span class="p">:</span>  <span class="s2">&quot;Backtest&quot;</span>
+                <span class="p">}</span>
+
+        <span class="k">elif</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">positions</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="n">symbol</span><span class="p">,</span>
+            <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">&quot;avgCost&quot;</span><span class="p">:</span>  <span class="mf">0.0</span><span class="p">,</span>
+            <span class="s2">&quot;account&quot;</span><span class="p">:</span>  <span class="kc">None</span>
+        <span class="p">}</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">get_portfolio</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">portfolio</span><span class="p">:</span>
+                <span class="n">portfolio</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">portfolio</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span>
+                <span class="k">if</span> <span class="s2">&quot;symbol&quot;</span> <span class="ow">in</span> <span class="n">portfolio</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">portfolio</span>
+
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="s2">&quot;symbol&quot;</span><span class="p">:</span>        <span class="n">symbol</span><span class="p">,</span>
+                <span class="s2">&quot;position&quot;</span><span class="p">:</span>      <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">&quot;marketPrice&quot;</span><span class="p">:</span>   <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">&quot;marketValue&quot;</span><span class="p">:</span>   <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">&quot;averageCost&quot;</span><span class="p">:</span>   <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">&quot;unrealizedPNL&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">&quot;realizedPNL&quot;</span><span class="p">:</span>   <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">&quot;totalPNL&quot;</span><span class="p">:</span>      <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">&quot;account&quot;</span><span class="p">:</span>       <span class="kc">None</span>
+            <span class="p">}</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibConn</span><span class="o">.</span><span class="n">portfolio</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">get_pending_orders</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">symbol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span>
+            <span class="k">return</span> <span class="p">{}</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">pending</span>
+
+    <span class="c1"># ---------------------------------------</span>
+    <span class="k">def</span> <span class="nf">get_trades</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+        <span class="c1"># closed trades</span>
+        <span class="n">trades</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">trades</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">trades</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="n">trades</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;closed&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># ongoing trades</span>
+        <span class="n">active_trades</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">active_trades</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">active_trades</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="n">active_trades</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;closed&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="c1"># combine dataframes</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">trades</span><span class="p">,</span> <span class="n">active_trades</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+
+        <span class="c1"># set last price</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">df</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+
+            <span class="c1"># conert values to floats</span>
+            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;exit_price&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;market_price&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;market_price&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;realized_pnl&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;realized_pnl&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;stop&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;stop&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;target&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;target&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;quantity&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;quantity&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;last&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_price</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;last&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+            <span class="c1"># calc unrealized pnl</span>
+            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;unrealized_pnl&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;direction&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;SHORT&quot;</span><span class="p">,</span>
+                                            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;last&#39;</span><span class="p">],</span>
+                                            <span class="n">df</span><span class="p">[</span><span class="s1">&#39;last&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;entry_price&#39;</span><span class="p">])</span>
+
+            <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;closed&#39;</span><span class="p">],</span> <span class="s1">&#39;unrealized_pnl&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+            <span class="c1"># drop index column</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s1">&#39;index&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+            <span class="c1"># get single symbol</span>
+            <span class="k">if</span> <span class="n">symbol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">symbol</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span>
+                <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;symbol&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">symbol</span>
+
+        <span class="c1"># return</span>
+        <span class="k">return</span> <span class="n">df</span></div>
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2016, Ran Aroussi
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+    
+
+  
+
+  <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

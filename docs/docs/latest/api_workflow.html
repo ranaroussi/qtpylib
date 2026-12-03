@@ -1,0 +1,338 @@
+
+
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Workflow API &mdash; QTPyLib latest documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="_static/custom.css?14.35" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="genindex.html"/>
+        <link rel="search" title="Search" href="search.html"/>
+    <link rel="top" title="QTPyLib latest documentation" href="index.html"/>
+<script type="text/javascript" src="_static/custom.js?1.16"></script>
+
+
+  
+  <script src="_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="index.html" class="icon icon-home"> QTPyLib
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+                <ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure.html">Library Structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="blotter.html">Getting Market Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo.html">Writing Your Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reports.html">Reporting Web App / API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sms.html">SMS Notification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indicators.html">Technical Indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html">Data Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="futures.html">Futures Trading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="daemons.html">Run as a Linux Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="legal.html">Legal Notice</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+        <a href="index.html">QTPyLib</a>
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+ 
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html">Docs</a> &raquo;</li>
+      
+    <li>Workflow API</li>
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/api_workflow.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="workflow-api">
+<h1>Workflow API<a class="headerlink" href="#workflow-api" title="Permalink to this headline">¶</a></h1>
+<dl class="function">
+<dt id="qtpylib.workflow.prepare_data">
+<code class="descclassname">qtpylib.workflow.</code><code class="descname">prepare_data</code><span class="sig-paren">(</span><em>...</em><span class="sig-paren">)</span><a class="reference internal" href="_modules/qtpylib/workflow.html#prepare_data"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#qtpylib.workflow.prepare_data" title="Permalink to this definition">¶</a></dt>
+<dd><p>Converts given DataFrame to a QTPyLib-compatible format and timezone</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><dl class="first docutils">
+<dt>instrument</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">mixed</span><dd><p class="first last">IB contract tuple / string (same as that given to strategy)</p>
+</dd>
+<dt>df</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">pd.DataFrame</span><dd><p class="first last">Pandas DataDrame with that instrument&#8217;s market data</p>
+</dd>
+<dt>output_path</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">str</span><dd><p class="first last">Path to the location where the resulting CSV should be saved (default: <code class="docutils literal"><span class="pre">None</span></code>)</p>
+</dd>
+<dt>index</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">pd.Series</span><dd><p class="first last">Pandas Series that will be used for df&#8217;s index (default is to use df.index)</p>
+</dd>
+<dt>colsmap</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">dict</span><dd><p class="first">Dict for mapping df&#8217;s columns to those used by QTPyLib.
+Default assumes same naming convention as QTPyLib&#8217;s, ie:
+<a href="#id1"><span class="problematic" id="id2">``</span></a>{ &#8216;open&#8217;: &#8216;open&#8217;, ``</p>
+<blockquote>
+<div><p>&#8216;high&#8217;: &#8216;high&#8217;,
+&#8216;low&#8217;: &#8216;low&#8217;,
+&#8216;close&#8217;: &#8216;close&#8217;,
+&#8216;volume&#8217;: &#8216;volume&#8217;,
+&#8216;opt_price&#8217;: &#8216;opt_price&#8217;,
+&#8216;opt_underlying&#8217;: &#8216;opt_underlying&#8217;,
+&#8216;opt_dividend&#8217;: &#8216;opt_dividend&#8217;,
+&#8216;opt_volume&#8217;: &#8216;opt_volume&#8217;,
+&#8216;opt_iv&#8217;: &#8216;opt_iv&#8217;,
+&#8216;opt_oi&#8217;: &#8216;opt_oi&#8217;,
+&#8216;opt_delta&#8217;: &#8216;opt_delta&#8217;,
+&#8216;opt_gamma&#8217;: &#8216;opt_gamma&#8217;,
+&#8216;opt_vega&#8217;: &#8216;opt_vega&#8217;,
+&#8216;opt_theta&#8217;: &#8216;opt_theta&#8217;</p>
+</div></blockquote>
+<p class="last">}``</p>
+</dd>
+<dt>kind</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">str</span><dd><p class="first last">Is this <code class="docutils literal"><span class="pre">BAR</span></code> or <code class="docutils literal"><span class="pre">TICK</span></code> data</p>
+</dd>
+</dl>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><dl class="first last docutils">
+<dt>data</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">pd.DataFrame</span><dd><p class="first last">Pandas DataFrame in a QTPyLib-compatible format and timezone</p>
+</dd>
+</dl>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="qtpylib.workflow.store_data">
+<code class="descclassname">qtpylib.workflow.</code><code class="descname">store_data</code><span class="sig-paren">(</span><em>...</em><span class="sig-paren">)</span><a class="reference internal" href="_modules/qtpylib/workflow.html#store_data"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#qtpylib.workflow.store_data" title="Permalink to this definition">¶</a></dt>
+<dd><p>Store QTPyLib-compatible csv files in Blotter&#8217;s MySQL.
+TWS/GW data are required for determining futures/options expiration</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><dl class="first docutils">
+<dt>data</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">dict</span><dd><p class="first last">Tick/Bar data</p>
+</dd>
+<dt>dbconn</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">object</span><dd><p class="first last">Database connection to be used</p>
+</dd>
+<dt>dbcurr</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">object</span><dd><p class="first last">Database cursor to be used</p>
+</dd>
+</dl>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Optional:</th><td class="field-body"><dl class="first docutils">
+<dt>ibport</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">int</span><dd><p class="first last">TWS/GW Port to use (default: 4001)</p>
+</dd>
+<dt>ibclient</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">int</span><dd><p class="first last">TWS/GW Client ID (default: 0)</p>
+</dd>
+<dt>ibserver</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">str</span><dd><p class="first last">IB TWS/GW Server hostname (default: localhost)</p>
+</dd>
+</dl>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><dl class="first last docutils">
+<dt>symbol_id</dt>
+ <span class="classifier-delimiter">:</span> <span class="classifier">int</span><dd><p class="first last">Symbol ID</p>
+</dd>
+</dl>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="qtpylib.workflow.get_data_google_intraday">
+<code class="descclassname">qtpylib.workflow.</code><code class="descname">get_data_google_intraday</code><span class="sig-paren">(</span><em>...</em><span class="sig-paren">)</span><a class="reference internal" href="_modules/qtpylib/workflow.html#get_data_google_intraday"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#qtpylib.workflow.get_data_google_intraday" title="Permalink to this definition">¶</a></dt>
+<dd><p>import intraday data (1M) from Google finance (3 weeks max)</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="qtpylib.workflow.get_data_yahoo_intraday">
+<code class="descclassname">qtpylib.workflow.</code><code class="descname">get_data_yahoo_intraday</code><span class="sig-paren">(</span><em>...</em><span class="sig-paren">)</span><a class="reference internal" href="_modules/qtpylib/workflow.html#get_data_yahoo_intraday"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#qtpylib.workflow.get_data_yahoo_intraday" title="Permalink to this definition">¶</a></dt>
+<dd><p>import intraday data (1M) from Yahoo finance (2 weeks max)</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="qtpylib.workflow.get_data_yahoo">
+<code class="descclassname">qtpylib.workflow.</code><code class="descname">get_data_yahoo</code><span class="sig-paren">(</span><em>...</em><span class="sig-paren">)</span><a class="reference internal" href="_modules/qtpylib/workflow.html#get_data_yahoo"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#qtpylib.workflow.get_data_yahoo" title="Permalink to this definition">¶</a></dt>
+<dd><p>download bars from yahoo finance</p>
+</dd></dl>
+
+</div>
+
+
+           </div>
+          </div>
+          <footer>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2016, Ran Aroussi.
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/snide/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'./',
+            VERSION:'latest',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true
+        };
+    </script>
+      <script type="text/javascript" src="_static/jquery.js"></script>
+      <script type="text/javascript" src="_static/underscore.js"></script>
+      <script type="text/javascript" src="_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>
